@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #fff9e6, #ffe4ec);
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 80px;
+      color: #d4a017;
+      font-size: 3em;
+    }
+
+    p {
+      color: #a67c00;
+      font-size: 1.5em;
+      margin: 20px;
+    }
+
+    .foto-contenedor {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 30px;
+      width: 100%;
+    }
+
+    .foto img {
+      width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    #btnMensaje {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ffe066;
+      color: #8a6d00;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      height: fit-content;
+    }
+
+    .flor {
+      position: absolute;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, #ffd700 40%, #ffcc00 70%);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contenido {
+      background: #fff9e6;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    #cerrar {
+      float: right;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌼 Para Ti 🌼</h1>
+  <p>Quería recordarte lo especial que eres para mí. Estas flores amarillas son un pequeño detalle con mucho cariño, me hubiese encantado que estas flores hubiesen sido reales para poder entregartelas, pero estas aunque no sean reales, van con mucho cariño.</p>
+
+  <div class="foto-contenedor">
+    <div class="foto">
+      <img src="img.jpg" alt="Nuestra foto">
+    </div>
+    <button id="btnMensaje">💌 Ver mensaje</button>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="contenido">
+      <span id="cerrar">&times;</span>
+      <p>Ha'u hadomi tebes ó, furak</p>
+    </div>
+  </div>
+
+  <audio id="musica" src="music.mp3"></audio>
+
+  <script>
+    function crearFlor() {
+      const flor = document.createElement('div');
+      flor.classList.add('flor');
+
+      flor.style.left = Math.random() * window.innerWidth + 'px';
+      flor.style.animationDuration = (3 + Math.random() * 5) + 's';
+      flor.style.opacity = Math.random();
+      flor.style.transform = `scale(${Math.random()})`;
+
+      document.body.appendChild(flor);
+
+      setTimeout(() => {
+        flor.remove();
+      }, 8000);
+    }
+
+    setInterval(crearFlor, 300);
+
+    document.addEventListener('click', function() {
+      const audio = document.getElementById('musica');
+      audio.play();
+    }, { once: true });
+
+    const btn = document.getElementById('btnMensaje');
+    const modal = document.getElementById('modal');
+    const cerrar = document.getElementById('cerrar');
+
+    btn.onclick = () => modal.style.display = 'flex';
+    cerrar.onclick = () => modal.style.display = 'none';
+
+    window.onclick = (e) => {
+      if (e.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
